@@ -1,0 +1,218 @@
+# ~/.config/sway/config  -- phosphor / minimal
+# man 5 sway
+
+# --- vars ------------------------------------------------------------------
+set $mod   Mod4
+set $left  h
+set $down  j
+set $up    k
+set $right l
+set $term  kitty -1   # una sola instancia para todas las ventanas
+set $menu  wofi --show drun
+set $run   wofi --show run
+set $lock  swaylock -f -c 0a0a0a --indicator-radius 40 --inside-color 0a0a0a --ring-color 303030 --key-hl-color d0d0d0 --line-color 0a0a0a --text-color d0d0d0
+
+set $bg    #0a0a0a
+set $bg1   #121212
+set $bg2   #303030
+set $dim   #505050
+set $fg    #d0d0d0
+set $red   #d07070
+
+font pango:Terminus (TTF) 11
+
+# --- look ------------------------------------------------------------------
+# monitores: HDMI-A-2 a la izquierda (principal), DP-1 a la derecha
+# fondo: `wall <nombre>` cambia los symlinks current-*  (wall sin args = lista)
+output HDMI-A-2 pos 0 0    bg ~/.local/share/backgrounds/phosphor/current-1920x1080 fill
+output DP-1     pos 1920 0 bg ~/.local/share/backgrounds/phosphor/current-1440x900 fill
+
+default_border          pixel 1
+default_floating_border pixel 1
+titlebar_padding        6 2
+hide_edge_borders       --i3 smart
+gaps inner 8
+gaps outer 6
+smart_gaps on
+
+# class                 border  bg    text  indicator child_border
+client.focused          $dim    $bg2  $fg   $fg       $dim
+client.focused_inactive $bg2    $bg1  $dim  $bg2      $bg2
+client.unfocused        $bg1    $bg   $dim  $bg1      $bg1
+client.urgent           $red    $red  $bg   $red      $red
+
+# swayfx: nada de esquinas redondas, sombras ni blur
+corner_radius 0
+shadows off
+blur off
+default_dim_inactive 0.0
+
+# --- outputs ---------------------------------------------------------------
+# 10 escritorios por monitor: izq = 1:1..10:10, dcha = 11:1..20:10 (waybar enseña solo 1..10)
+workspace 1:1 output HDMI-A-2
+workspace 2:2 output HDMI-A-2
+workspace 3:3 output HDMI-A-2
+workspace 4:4 output HDMI-A-2
+workspace 5:5 output HDMI-A-2
+workspace 6:6 output HDMI-A-2
+workspace 7:7 output HDMI-A-2
+workspace 8:8 output HDMI-A-2
+workspace 9:9 output HDMI-A-2
+workspace 10:10 output HDMI-A-2
+workspace 11:1 output DP-1
+workspace 12:2 output DP-1
+workspace 13:3 output DP-1
+workspace 14:4 output DP-1
+workspace 15:5 output DP-1
+workspace 16:6 output DP-1
+workspace 17:7 output DP-1
+workspace 18:8 output DP-1
+workspace 19:9 output DP-1
+workspace 20:10 output DP-1
+
+# --- idle ------------------------------------------------------------------
+# sin bloqueo ni apagado de pantalla por inactividad. bloqueo manual: Mod+Escape
+
+# --- input -----------------------------------------------------------------
+input type:keyboard {
+    xkb_layout es
+    repeat_delay 250
+    repeat_rate 40
+}
+
+# --- apps ------------------------------------------------------------------
+bindsym $mod+Return       exec $term
+bindsym $mod+d            exec $menu
+bindsym $mod+Shift+d      exec $run
+bindsym $mod+Shift+f      exec firefox
+bindsym $mod+Shift+b      exec brave-browser
+bindsym $mod+Escape       exec $lock
+bindsym $mod+masculine    exec ~/.local/bin/dropterm
+bindsym $mod+p            exec ~/.local/bin/proj --open
+bindsym $mod+Shift+a      exec kitty -1 --class wiremix -e wiremix
+bindsym $mod+Shift+n      exec kitty -1 --class float -e nmtui
+bindsym $mod+F1           exec ~/.local/bin/keys
+bindsym $mod+c            exec ~/.local/bin/clip pick
+# Mod+F12 = modo directo: oculta/muestra la barra (para que no salga en OBS)
+bindsym $mod+F12          exec sh -c 'swaymsg -t get_bar_config bar-0 | grep -q "\"mode\": \"dock\"" && swaymsg bar bar-0 mode invisible || swaymsg bar bar-0 mode dock'
+
+# Print = pantalla completa a ~/Imágenes, Shift+Print = region al portapapeles
+bindsym Print             exec grim ~/Imágenes/$(date +%F_%H%M%S).png
+bindsym Shift+Print       exec grim -g "$(slurp -b 0a0a0a99 -c d0d0d0 -w 1)" - | wl-copy
+
+# --- audio / brillo --------------------------------------------------------
+# vol: la salida que esta sonando ahora (si no suena ninguna, la predeterminada)
+bindsym F10 exec ~/.local/bin/vol up
+bindsym F9  exec ~/.local/bin/vol down
+bindsym --locked XF86AudioMute         exec ~/.local/bin/vol mute
+bindsym --locked XF86AudioLowerVolume  exec ~/.local/bin/vol down
+bindsym --locked XF86AudioRaiseVolume  exec ~/.local/bin/vol up
+bindsym --locked XF86AudioMicMute      exec wpctl set-mute   @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 5%+
+
+# --- sesion ----------------------------------------------------------------
+bindsym $mod+w       kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'exit sway?' -B 'yes' 'swaymsg exit'
+floating_modifier $mod normal
+
+# --- foco / mover ----------------------------------------------------------
+bindsym $mod+$left  focus left
+bindsym $mod+$down  focus down
+bindsym $mod+$up    focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left   focus left
+bindsym $mod+Down   focus down
+bindsym $mod+Up     focus up
+bindsym $mod+Right  focus right
+
+bindsym $mod+Shift+$left  move left
+bindsym $mod+Shift+$down  move down
+bindsym $mod+Shift+$up    move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left   move left
+bindsym $mod+Shift+Down   move down
+bindsym $mod+Shift+Up     move up
+bindsym $mod+Shift+Right  move right
+
+bindsym $mod+Tab workspace back_and_forth
+
+# --- workspaces ------------------------------------------------------------
+# el numero es del monitor con el foco (el del raton): ws elige 1..10 de ese
+bindsym $mod+1 exec ~/.local/bin/ws 1
+bindsym $mod+2 exec ~/.local/bin/ws 2
+bindsym $mod+3 exec ~/.local/bin/ws 3
+bindsym $mod+4 exec ~/.local/bin/ws 4
+bindsym $mod+5 exec ~/.local/bin/ws 5
+bindsym $mod+6 exec ~/.local/bin/ws 6
+bindsym $mod+7 exec ~/.local/bin/ws 7
+bindsym $mod+8 exec ~/.local/bin/ws 8
+bindsym $mod+9 exec ~/.local/bin/ws 9
+bindsym $mod+0 exec ~/.local/bin/ws 10
+
+bindsym $mod+Shift+1 exec ~/.local/bin/ws -m 1
+bindsym $mod+Shift+2 exec ~/.local/bin/ws -m 2
+bindsym $mod+Shift+3 exec ~/.local/bin/ws -m 3
+bindsym $mod+Shift+4 exec ~/.local/bin/ws -m 4
+bindsym $mod+Shift+5 exec ~/.local/bin/ws -m 5
+bindsym $mod+Shift+6 exec ~/.local/bin/ws -m 6
+bindsym $mod+Shift+7 exec ~/.local/bin/ws -m 7
+bindsym $mod+Shift+8 exec ~/.local/bin/ws -m 8
+bindsym $mod+Shift+9 exec ~/.local/bin/ws -m 9
+bindsym $mod+Shift+0 exec ~/.local/bin/ws -m 10
+
+# --- layout ----------------------------------------------------------------
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+t layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space       focus mode_toggle
+bindsym $mod+a           focus parent
+
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus       scratchpad show
+
+# minimizar (al scratchpad) / restaurar (lista con wofi si hay varias)
+bindsym $mod+m           exec ~/.local/bin/min
+bindsym $mod+Shift+m     exec ~/.local/bin/min -r
+
+mode "resize" {
+    bindsym $left  resize shrink width  10px
+    bindsym $down  resize grow   height 10px
+    bindsym $up    resize shrink height 10px
+    bindsym $right resize grow   width  10px
+    bindsym Left   resize shrink width  10px
+    bindsym Down   resize grow   height 10px
+    bindsym Up     resize shrink height 10px
+    bindsym Right  resize grow   width  10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# --- flotantes -------------------------------------------------------------
+for_window [app_id="pavucontrol"]  floating enable
+for_window [window_role="pop-up"]  floating enable
+for_window [window_role="dialog"]  floating enable
+# kitty --class float  -> ventana flotante (p.ej. una calculadora, un htop)
+for_window [app_id="float"]        floating enable, resize set 900 550
+# terminal desplegable (Mod+º): nace en el scratchpad, dropterm la muestra/esconde
+for_window [app_id="dropterm"]     floating enable, border pixel 1, move scratchpad
+
+# --- bar -------------------------------------------------------------------
+# waybar, como antes (~/.config/waybar/style.css)
+exec_always ~/.config/sway/scripts/waybar.sh
+
+# --- autostart -------------------------------------------------------------
+# llavero: engancha la sesion al demonio que arranca GDM (pam_gnome_keyring) ya
+# desbloqueado; sin esto muere y vuelve a arrancar bloqueado -> ventana de clave
+exec gnome-keyring-daemon --start --components=secrets
+exec mako
+# historial del portapapeles (solo texto; nunca guarda lo copiado desde KeePassXC)
+exec wl-paste --type text --watch ~/.local/bin/clip store
+
+include /etc/sway/config.d/*

@@ -1,0 +1,10 @@
+width=520
+lines=12
+prompt=>
+hide_scroll=true
+no_actions=true
+insensitive=true
+allow_images=false
+allow_markup=false
+location=center
+term=kitty
