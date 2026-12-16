@@ -55,3 +55,7 @@ cd ~/Docs/dev/dotfiles
 Files are symlinked one by one, so editing `~/.config/sway/config` edits the
 repo. Anything already in place is moved to
 `~/.local/state/dotfiles-backup/<date>/` first.
+
+## License
+
+[Apache License 2.0](LICENSE).
