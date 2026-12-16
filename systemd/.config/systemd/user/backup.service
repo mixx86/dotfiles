@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup cada 2 semanas
+
+[Service]
+Type=oneshot
+ExecStart=%h/scripts/backup.sh

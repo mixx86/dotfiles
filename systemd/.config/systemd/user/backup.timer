@@ -1,0 +1,11 @@
+[Unit]
+Description=Backup cada 14 días
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=14d
+Persistent=true
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target
