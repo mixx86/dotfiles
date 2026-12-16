@@ -13,7 +13,7 @@ HISTSIZE=100000
 SAVEHIST=100000
 setopt hist_ignore_all_dups hist_ignore_space share_history extended_history
 
-# --- prompt: ~/Docs/dev/xen/xen main $ ---------------------------------------
+# --- prompt: ~/Docs/dev/xen/xen-new-vgic main $ ---------------------------------------
 # sin powerline, sin glifos. host solo por ssh. '$' en rojo si el ultimo comando fallo.
 autoload -Uz vcs_info add-zsh-hook
 zstyle ':vcs_info:*' enable git
