@@ -79,7 +79,12 @@ _notify_precmd() {
     [[ -n $_cmd_start ]] || return
     dt=$(( EPOCHSECONDS - _cmd_start )); unset _cmd_start
     (( dt >= 30 )) || return
-    (( ${_long_cmd_ignore[(Ie)${${(z)_cmd_line}[1]}]} )) && return
+    local -a w=(${(z)_cmd_line})
+    (( ${_long_cmd_ignore[(Ie)$w[1]]} )) && return
+    # git log/diff/show... abren el pager: el tiempo es lectura, no trabajo
+    [[ $w[1] == git && $w[2] == (log|diff|show|blame|reflog|shortlog|grep|help) ]] && return
+    # 130 = Ctrl+C, 141 = SIGPIPE (cerrar el pager con q): no son fallos
+    (( rc == 130 || rc == 141 )) && return
     local t="$(( dt / 60 ))m$(( dt % 60 ))s"
     if (( rc == 0 )); then
         notify-send -a zsh "ok  $t" "$_cmd_line" 2>/dev/null &!
