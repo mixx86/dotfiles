@@ -53,6 +53,8 @@ alias vim='nvim'
 alias copy='wl-copy'
 alias paste='wl-paste'
 alias ip='ip -c'
+alias mkart='~/Docs/dev/dotfiles/zsh/mkart.sh'
+alias mktools='~/Docs/dev/dotfiles/zsh/mktools.sh'
 
 # zoxide si esta instalado (z <trozo-de-ruta>)
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
