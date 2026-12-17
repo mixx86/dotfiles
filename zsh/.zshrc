@@ -13,7 +13,7 @@ HISTSIZE=100000
 SAVEHIST=100000
 setopt hist_ignore_all_dups hist_ignore_space share_history extended_history
 
-# --- prompt: ~/Docs/dev/xen/xen main $ ---------------------------------------
+# --- prompt -----------------------------------------------------------------
 # sin powerline, sin glifos. host solo por ssh. '$' en rojo si el ultimo comando fallo.
 autoload -Uz vcs_info add-zsh-hook
 zstyle ':vcs_info:*' enable git
@@ -53,6 +53,8 @@ alias vim='nvim'
 alias copy='wl-copy'
 alias paste='wl-paste'
 alias ip='ip -c'
+alias mkart='~/Docs/dev/dotfiles/zsh/mkart.sh'
+alias mktools='~/Docs/dev/dotfiles/zsh/mktools.sh'
 
 # zoxide si esta instalado (z <trozo-de-ruta>)
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
